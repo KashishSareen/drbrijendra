@@ -1,0 +1,151 @@
+(function () {
+  const WHATSAPP_NUMBER = "917700023293";
+
+  const services = [
+    "General Consultation",
+    "Laparoscopic Gallbladder Surgery",
+    "Laparoscopic Appendectomy",
+    "Laparoscopic Hernia Surgery",
+    "Laser Hemorrhoids / Piles",
+    "Laser Anal Fissure",
+    "Laser Anal Fistula",
+    "Pilonidal Sinus",
+    "Varicose Veins",
+    "Circumcision",
+    "Gynaecomastia",
+    "Diabetic Foot",
+  ];
+
+  const branches = [
+    "Bandra — Shetty Nursing Home (2pm–4pm)",
+    "Worli — Parikh Nursing Home (6pm–8pm)",
+    "Worli — Doctor Polyclinic (8pm–9pm)",
+  ];
+
+  function setupNav() {
+    const toggle = document.querySelector(".nav-toggle");
+    const menu = document.getElementById("primaryNav");
+    if (!toggle || !menu) return;
+
+    const closeMenu = () => {
+      menu.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      menu.querySelectorAll("li.open").forEach((li) => li.classList.remove("open"));
+    };
+
+    toggle.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+
+    menu.querySelectorAll(".dropdown-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const li = btn.parentElement;
+        const willOpen = !li.classList.contains("open");
+        menu.querySelectorAll("li.open").forEach((item) => {
+          if (item !== li) item.classList.remove("open");
+        });
+        li.classList.toggle("open", willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    let lastY = window.scrollY;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (Math.abs(window.scrollY - lastY) < 8) return;
+        lastY = window.scrollY;
+        if (menu.classList.contains("open")) closeMenu();
+      },
+      { passive: true }
+    );
+  }
+
+  function fillSelect(select, options, placeholder) {
+    if (!select) return;
+    select.innerHTML = "";
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = placeholder;
+    select.appendChild(first);
+    options.forEach((opt) => {
+      const o = document.createElement("option");
+      o.value = opt;
+      o.textContent = opt;
+      select.appendChild(o);
+    });
+  }
+
+  function digitsOnly(input) {
+    input.addEventListener("input", () => {
+      const cleaned = input.value.replace(/\D+/g, "");
+      if (input.value !== cleaned) input.value = cleaned;
+    });
+    input.addEventListener("keypress", (e) => {
+      if (!/[0-9]/.test(e.key)) e.preventDefault();
+    });
+  }
+
+  function setupForms() {
+    document.querySelectorAll("form.whatsappBookingForm").forEach((form, index) => {
+      const suffix = index ? String(index + 1) : "";
+      fillSelect(form.querySelector('select[name="service"]'), services, "-- Select Service --");
+      fillSelect(form.querySelector('select[name="branch"]'), branches, "-- Select Branch --");
+      form.querySelectorAll('input[name="mobile"], input[type="tel"]').forEach(digitsOnly);
+
+      form.querySelectorAll("[id]").forEach((el) => {
+        if (!suffix) return;
+        const oldId = el.id;
+        el.id = oldId + suffix;
+        const label = form.querySelector(`label[for="${oldId}"]`);
+        if (label) label.setAttribute("for", el.id);
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = (data.get("name") || "").toString().trim();
+        const email = (data.get("email") || "").toString().trim();
+        const mobile = (data.get("mobile") || "").toString().trim();
+        const service = (data.get("service") || "").toString().trim();
+        const branch = (data.get("branch") || "").toString().trim();
+        const message = (data.get("message") || "").toString().trim();
+        const date = (data.get("date") || "").toString().trim();
+
+        if (!/^\d{10}$/.test(mobile)) {
+          alert("Please enter a valid 10-digit mobile number.");
+          return;
+        }
+
+        const lines = [
+          "Hello, I would like to book an appointment at Brij Laser and Laparoscopy Centre.",
+          name ? `Name: ${name}` : null,
+          email ? `Email: ${email}` : null,
+          `Mobile: ${mobile}`,
+          service ? `Service: ${service}` : null,
+          branch ? `Branch: ${branch}` : null,
+          date ? `Preferred Date: ${date}` : null,
+          message ? `Message: ${message}` : null,
+        ].filter(Boolean);
+
+        const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(lines.join("\n"))}`;
+        window.open(url, "_blank", "noopener");
+        form.reset();
+      });
+    });
+  }
+
+  function initAOS() {
+    if (typeof AOS !== "undefined") {
+      AOS.init({ duration: 750, once: false, offset: 70, easing: "ease-out-cubic" });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    setupNav();
+    setupForms();
+    initAOS();
+  });
+})();
