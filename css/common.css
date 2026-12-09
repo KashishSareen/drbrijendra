@@ -997,18 +997,40 @@ h4 {
   grid-template-columns: 1fr 1fr;
 }
 
-.treatment-page .faq {
-  max-width: 100%;
-}
-
 .treatment-page .prose-block {
   border-top: 0;
-  padding-top: 0.85rem;
-  margin-bottom: 1.35rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0;
+  margin-bottom: 0.85rem;
   background: transparent;
   border: 0;
   box-shadow: none;
   border-radius: 0;
+}
+
+.treatment-page .prose-block h2 {
+  margin: 0 0 0.5rem;
+}
+
+.treatment-page .prose-block h3 {
+  margin: 0.85rem 0 0.4rem;
+}
+
+.treatment-page .prose-block p {
+  margin: 0 0 0.7rem;
+}
+
+.treatment-page .prose-block ul {
+  margin: 0 0 0.7rem;
+}
+
+.treatment-page .faq {
+  max-width: 100%;
+  margin-top: 1.35rem;
+}
+
+.treatment-page .faq > h2 {
+  margin: 0 0 0.75rem !important;
 }
 
 .treatment-page .faq details {
@@ -1852,8 +1874,8 @@ textarea {
   }
 
   .treatment-page .prose-block {
-    margin-bottom: 1rem;
-    padding-top: 0.55rem;
+    margin-bottom: 0.75rem;
+    padding-top: 0.2rem;
   }
 
   .footer-grid {
