@@ -965,12 +965,9 @@ h4 {
 .treatment-intro-copy h2 {
   margin-top: 0 !important;
   margin-bottom: 0.55rem !important;
-  font-size: clamp(1.42rem, 2.6vw, 1.78rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  padding-bottom: 0.4rem;
-  border-bottom: 2px solid rgba(0, 71, 153, 0.16);
+  line-height: 1.25;
 }
 
 .treatment-intro .check-list,
@@ -1015,11 +1012,8 @@ h4 {
 .treatment-page .prose-block h2 {
   margin: 0 0 0.55rem;
   font-weight: 700;
-  font-size: clamp(1.42rem, 2.6vw, 1.78rem);
-  letter-spacing: 0.01em;
-  line-height: 1.22;
-  padding-bottom: 0.4rem;
-  border-bottom: 2px solid rgba(0, 71, 153, 0.16);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  line-height: 1.25;
 }
 
 .treatment-page .prose-block h3 {
@@ -1045,9 +1039,7 @@ h4 {
 .treatment-page .faq > h2 {
   margin: 0 0 0.75rem !important;
   font-weight: 700;
-  font-size: clamp(1.42rem, 2.6vw, 1.78rem);
-  padding-bottom: 0.4rem;
-  border-bottom: 2px solid rgba(0, 71, 153, 0.16);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
 }
 
 .treatment-page .faq details {
@@ -1798,16 +1790,16 @@ textarea {
   }
 
   .hero {
-    min-height: auto;
-    align-items: stretch;
+    min-height: min(78vh, 680px);
+    align-items: center;
   }
 
   .hero-inner,
   .hero-inner--solo {
     grid-template-columns: 1fr;
-    padding: 2.75rem 0 3rem;
+    padding: 3.25rem 0 3.5rem;
     gap: 1.5rem;
-    min-height: auto;
+    min-height: min(68vh, 580px);
   }
 
   .hero-media img {
@@ -1897,18 +1889,47 @@ textarea {
     gap: 1.25rem;
   }
 
+  .hero {
+    min-height: min(86vh, 720px);
+  }
+
   .hero-inner,
   .hero-inner--solo {
-    padding: 1.85rem 0 2.25rem;
-    gap: 1.1rem;
+    padding: 3.5rem 0 4rem;
+    gap: 1.35rem;
+    min-height: min(74vh, 620px);
+    align-items: center;
+  }
+
+  .hero-inner--solo .hero-content {
+    max-width: 100%;
   }
 
   .hero h1 {
-    font-size: 1.9rem;
+    font-size: clamp(2.15rem, 9vw, 2.65rem);
+    margin: 1.1rem 0 0.8rem;
+  }
+
+  .hero-tagline {
+    margin-bottom: 0.95rem;
   }
 
   .hero-copy {
-    font-size: 0.95rem;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    margin-top: 1.75rem;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
   }
 
   .treatment-intro {
