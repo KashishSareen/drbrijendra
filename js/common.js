@@ -30,24 +30,51 @@
     const closeMenu = () => {
       menu.classList.remove("open");
       toggle.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("nav-open");
       menu.querySelectorAll("li.open").forEach((li) => li.classList.remove("open"));
+      menu.querySelectorAll(".dropdown-btn").forEach((btn) => {
+        btn.setAttribute("aria-expanded", "false");
+      });
     };
 
     toggle.addEventListener("click", () => {
       const open = menu.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("nav-open", open);
     });
 
     menu.querySelectorAll(".dropdown-btn").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
+        e.stopPropagation();
         const li = btn.parentElement;
         const willOpen = !li.classList.contains("open");
         menu.querySelectorAll("li.open").forEach((item) => {
           if (item !== li) item.classList.remove("open");
         });
+        menu.querySelectorAll(".dropdown-btn").forEach((other) => {
+          if (other !== btn) other.setAttribute("aria-expanded", "false");
+        });
         li.classList.toggle("open", willOpen);
         btn.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    // Full-row hit area: tapping empty padding on a link row still navigates
+    menu.querySelectorAll(":scope > li").forEach((li) => {
+      const link = li.querySelector(":scope > a");
+      if (!link) return;
+      li.addEventListener("click", (e) => {
+        if (e.target === li) {
+          link.click();
+        }
+      });
+    });
+
+    // Close menu after choosing a real page link
+    menu.querySelectorAll("a[href]").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (menu.classList.contains("open")) closeMenu();
       });
     });
 
