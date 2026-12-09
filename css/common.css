@@ -235,11 +235,21 @@ h4 {
   white-space: nowrap;
 }
 
-.nav-menu > li > a:hover,
-.nav-menu > li > button:hover,
 .nav-menu > li > a.is-active {
   background: var(--blue-soft);
   color: var(--blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-menu > li > a:hover,
+  .nav-menu > li > button:hover {
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+}
+
+.nav-call {
+  display: none;
 }
 
 .dropdown {
@@ -1577,10 +1587,38 @@ textarea {
     gap: 0.75rem;
   }
 
+  /* Call Now only inside open nav on phone — not in header bar */
   .header-phone {
-    margin-left: auto;
-    padding: 0.45rem 0.75rem;
-    font-size: 0.78rem;
+    display: none;
+  }
+
+  .nav-call {
+    display: block;
+    border-bottom: 0 !important;
+    padding: 0.65rem var(--page-pad) 0.85rem;
+  }
+
+  .nav-call-btn {
+    display: flex !important;
+    width: 100%;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 48px;
+    padding: 0.85rem 1rem !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, var(--red), var(--red-deep)) !important;
+    color: #fff !important;
+    font-weight: 750;
+    font-size: 0.95rem;
+  }
+
+  .nav-call-btn:hover,
+  .nav-call-btn:active,
+  .nav-call-btn:focus {
+    background: linear-gradient(135deg, var(--red-deep), #7a091c) !important;
+    color: #fff !important;
   }
 
   .nav-menu {
@@ -1631,6 +1669,30 @@ textarea {
     padding: 0.95rem var(--page-pad);
     font-size: 0.95rem;
     min-height: 48px;
+    background: transparent;
+    color: var(--blue-deep);
+  }
+
+  /* stop sticky blue “selected” look on touch devices */
+  .nav-menu > li > a:hover,
+  .nav-menu > li > button:hover,
+  .nav-menu > li > a:focus,
+  .nav-menu > li > button:focus,
+  .nav-menu > li > a:active,
+  .nav-menu > li > button:active {
+    background: transparent;
+    color: var(--blue-deep);
+  }
+
+  .nav-menu > li > a.is-active {
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  .nav-menu > li.open > .dropdown-btn {
+    background: transparent;
+    color: var(--blue-deep);
+    font-weight: 750;
   }
 
   .dropdown {
@@ -1644,8 +1706,8 @@ textarea {
     display: none;
     min-width: 0;
     width: 100%;
-    padding: 0 0 0.35rem;
-    background: #f7fbff;
+    padding: 0 0 0.25rem;
+    background: transparent;
   }
 
   .nav-menu > li.open > .dropdown {
@@ -1656,6 +1718,15 @@ textarea {
     padding: 0.8rem var(--page-pad) 0.8rem calc(var(--page-pad) + 0.85rem);
     border-radius: 0;
     width: 100%;
+    background: transparent;
+    color: var(--blue-deep);
+  }
+
+  .dropdown a:hover,
+  .dropdown a:focus,
+  .dropdown a:active {
+    background: transparent;
+    color: var(--blue);
   }
 
   .side-card {

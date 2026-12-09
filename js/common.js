@@ -57,6 +57,7 @@
         });
         li.classList.toggle("open", willOpen);
         btn.setAttribute("aria-expanded", String(willOpen));
+        btn.blur();
       });
     });
 
