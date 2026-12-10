@@ -361,8 +361,8 @@ h4 {
   height: 100%;
   max-width: none;
   object-fit: cover;
-  /* Same photo as before: keep doctor on the right, shift framing down from center */
-  object-position: 78% 22%;
+  /* Laserlap hero: doctor + OR equipment sit on the right */
+  object-position: 68% center;
 }
 
 .hero-media::after {
@@ -1266,13 +1266,34 @@ textarea {
   color: var(--muted);
 }
 
-.contact-form-panel {
-  padding: 1.75rem 1.65rem;
+/* Contact form — balanced laptop spacing (mobile stays a bit roomier below) */
+.panel.contact-form-panel {
+  padding: 1.65rem 1.5rem;
 }
 
 .contact-form-panel h3 {
-  margin: 0 0 1.15rem;
-  font-size: 1.35rem;
+  margin: 0 0 1.1rem;
+  font-size: 1.32rem;
+}
+
+.contact-form .form-grid,
+.contact-form .form-grid.two {
+  gap: 1.15rem;
+}
+
+.contact-form label {
+  gap: 0.5rem;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  padding: 0.9rem 1rem;
+  font-size: 0.96rem;
+}
+
+.contact-form textarea {
+  min-height: 120px;
 }
 
 .quick-contact {
@@ -1283,6 +1304,7 @@ textarea {
   margin: 0;
 }
 
+.contact-form .contact-submit,
 .contact-submit {
   width: 100%;
   margin-top: 0.35rem;
@@ -1791,11 +1813,22 @@ textarea {
 
   .photo-frame {
     max-width: min(100%, 440px);
+    overflow: visible;
   }
 
   .photo-frame img {
     height: 440px;
-    object-position: center 14%;
+    object-position: center top;
+    border-radius: 1.35rem;
+  }
+
+  /* Keep name plate under the photo so it never covers the face */
+  .photo-badge {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin-top: 0.75rem;
   }
 
   .hero {
@@ -1812,7 +1845,7 @@ textarea {
   }
 
   .hero-media img {
-    object-position: 82% 18%;
+    object-position: 75% center;
   }
 
   .service-grid,
@@ -1875,19 +1908,23 @@ textarea {
 
   .photo-frame {
     max-width: min(100%, 420px);
+    overflow: visible;
   }
 
   .photo-frame img {
-    height: min(78vw, 480px);
+    height: min(72vw, 420px);
     object-fit: cover;
-    object-position: center 12%;
+    object-position: center top;
+    border-radius: 1.2rem;
   }
 
   .photo-badge {
-    left: 0.55rem;
-    right: 0.55rem;
-    bottom: 0.55rem;
-    padding: 0.65rem 0.75rem;
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin-top: 0.7rem;
+    padding: 0.7rem 0.85rem;
   }
 
   .photo-badge strong {
