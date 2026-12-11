@@ -14,11 +14,17 @@
     "Circumcision",
     "Gynaecomastia",
     "Diabetic Foot",
+    "Cellulitis Treatment",
+    "Earlobe Repair",
+    "Lipoma Treatment",
+    "Lymphedema Treatment",
+    "Ingrown Toenail Treatment",
+    "Breast Lump Treatment",
   ];
 
   const branches = [
-    "Bandra — Shetty Nursing Home (2pm–4pm)",
-    "Worli — Parikh Nursing Home (6pm–8pm)",
+    "Bandra — Shetty Nursing Home (10 AM–2 PM)",
+    "Worli — Tulip Hospital (6pm–8pm)",
     "Worli — Doctor Polyclinic (8pm–9pm)",
   ];
 
@@ -116,12 +122,33 @@
     });
   }
 
+  function todayISODate() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function lockPastDates(input) {
+    if (!input) return;
+    const min = todayISODate();
+    input.setAttribute("min", min);
+    input.addEventListener("change", () => {
+      if (input.value && input.value < min) {
+        input.value = "";
+        alert("Please choose today or a future date.");
+      }
+    });
+  }
+
   function setupForms() {
     document.querySelectorAll("form.whatsappBookingForm").forEach((form, index) => {
       const suffix = index ? String(index + 1) : "";
       fillSelect(form.querySelector('select[name="service"]'), services, "-- Select Service --");
       fillSelect(form.querySelector('select[name="branch"]'), branches, "-- Select Branch --");
       form.querySelectorAll('input[name="mobile"], input[type="tel"]').forEach(digitsOnly);
+      form.querySelectorAll('input[type="date"]').forEach(lockPastDates);
 
       form.querySelectorAll("[id]").forEach((el) => {
         if (!suffix) return;
@@ -141,9 +168,15 @@
         const branch = (data.get("branch") || "").toString().trim();
         const message = (data.get("message") || "").toString().trim();
         const date = (data.get("date") || "").toString().trim();
+        const minDate = todayISODate();
 
         if (!/^\d{10}$/.test(mobile)) {
           alert("Please enter a valid 10-digit mobile number.");
+          return;
+        }
+
+        if (date && date < minDate) {
+          alert("Please choose today or a future date.");
           return;
         }
 
@@ -161,6 +194,9 @@
         const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(lines.join("\n"))}`;
         window.open(url, "_blank", "noopener");
         form.reset();
+        form.querySelectorAll('input[type="date"]').forEach((input) => {
+          input.setAttribute("min", todayISODate());
+        });
       });
     });
   }
