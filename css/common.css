@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --blue: #004799;
   --blue-deep: #002f66;
   --blue-mid: #0a5eb8;
@@ -841,7 +841,7 @@ h4 {
   color: #fff;
   background:
     linear-gradient(120deg, rgba(1, 28, 62, 0.92), rgba(0, 71, 153, 0.88)),
-    url("/images/hero-bg.jpg") center/cover;
+    url("../images/hero-bg.jpg") center/cover;
 }
 
 .page-hero-inner {
