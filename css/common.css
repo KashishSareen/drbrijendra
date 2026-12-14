@@ -145,8 +145,8 @@ h4 {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+  justify-content: flex-start;
+  gap: 1.35rem;
   min-height: 84px;
   padding-block: 0.5rem;
 }
@@ -158,21 +158,21 @@ h4 {
 }
 
 .brand img {
-  width: 200px;
+  width: 180px;
   height: auto;
 }
 
 .header-phone {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   margin-left: 0.55rem;
-  padding: 0.55rem 1rem;
+  padding: 0.48rem 0.85rem;
   border-radius: 999px;
   background: linear-gradient(135deg, var(--red), var(--red-deep));
   color: #fff;
   font-weight: 750;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   white-space: nowrap;
   box-shadow: 0 8px 18px rgba(200, 16, 46, 0.22);
   transition: 0.2s ease;
@@ -214,7 +214,7 @@ h4 {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 0.1rem;
+  gap: 0.05rem;
   list-style: none;
   margin: 0 0 0 auto;
   padding: 0;
@@ -228,11 +228,11 @@ h4 {
 .nav-menu > li > button {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.55rem 0.7rem;
+  gap: 0.2rem;
+  padding: 0.5rem 0.52rem;
   border-radius: 999px;
   font-weight: 650;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   color: var(--blue-deep);
   background: transparent;
   border: 0;
@@ -955,11 +955,15 @@ h4 {
 }
 
 .treatment-intro > img.img-hernia {
-  object-position: 40% 45%;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
 }
 
 .treatment-intro > img.img-appendix {
-  object-position: 55% 40%;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
 }
 
 .treatment-intro > img.img-piles {
@@ -982,6 +986,12 @@ h4 {
 
 .treatment-intro > img.img-vv {
   object-position: center;
+}
+
+.treatment-intro > img.img-dvt {
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
 }
 
 .treatment-intro-copy h2 {

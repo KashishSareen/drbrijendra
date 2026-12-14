@@ -20,6 +20,8 @@
     "Lymphedema Treatment",
     "Ingrown Toenail Treatment",
     "Breast Lump Treatment",
+    "Colonoscopy",
+    "Gastroscopy",
   ];
 
   const branches = [
