@@ -158,7 +158,7 @@ h4 {
 }
 
 .brand img {
-  width: 180px;
+  width: 225px;
   height: auto;
 }
 
@@ -393,7 +393,7 @@ h4 {
 }
 
 .hero-inner--solo .hero-content {
-  max-width: 620px;
+  max-width: min(100%, 52rem);
 }
 
 .hero-content {
@@ -413,9 +413,10 @@ h4 {
 }
 
 .hero h1 {
-  font-size: clamp(2.3rem, 5vw, 3.6rem);
+  font-size: clamp(1.35rem, 3.55vw, 3.15rem);
   margin: 1rem 0 0.7rem;
-  line-height: 1.08;
+  line-height: 1.12;
+  white-space: nowrap;
 }
 
 .hero-tagline {
@@ -1496,46 +1497,49 @@ textarea {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
   color: #fff;
   display: grid;
   place-items: center;
-  transition: 0.2s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
 }
 
 .footer-social a:hover {
-  background: rgba(255, 255, 255, 0.22);
   color: #fff;
   text-decoration: none;
+  transform: translateY(-3px) scale(1.06);
+  filter: brightness(1.08);
 }
 
 .footer-social--large a {
   width: 46px;
   height: 46px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
 }
 
-.footer-social--large a:hover {
-  transform: translateY(-3px) scale(1.06);
-  color: #fff;
-  text-decoration: none;
+.footer-social a[aria-label="Facebook"] {
+  background: #1877f2;
+  box-shadow: 0 8px 16px rgba(24, 119, 242, 0.35);
 }
 
 .footer-social a[aria-label="Facebook"]:hover {
-  background: #1877f2;
-  box-shadow: 0 10px 18px rgba(24, 119, 242, 0.45);
+  box-shadow: 0 12px 22px rgba(24, 119, 242, 0.5);
+}
+
+.footer-social a[aria-label="Instagram"] {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  box-shadow: 0 8px 16px rgba(188, 24, 136, 0.32);
 }
 
 .footer-social a[aria-label="Instagram"]:hover {
-  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-  box-shadow: 0 10px 18px rgba(188, 24, 136, 0.4);
+  box-shadow: 0 12px 22px rgba(188, 24, 136, 0.48);
+}
+
+.footer-social a[aria-label="YouTube"] {
+  background: #ff0000;
+  box-shadow: 0 8px 16px rgba(255, 0, 0, 0.32);
 }
 
 .footer-social a[aria-label="YouTube"]:hover {
-  background: #ff0000;
-  box-shadow: 0 10px 18px rgba(255, 0, 0, 0.4);
+  box-shadow: 0 12px 22px rgba(255, 0, 0, 0.48);
 }
 
 .site-footer h4 {
@@ -1900,7 +1904,7 @@ textarea {
   }
 
   .brand img {
-    width: min(156px, 42vw);
+    width: min(188px, 52vw);
   }
 
   .nav-row {
@@ -1981,8 +1985,9 @@ textarea {
   }
 
   .hero h1 {
-    font-size: clamp(2.15rem, 9vw, 2.65rem);
+    font-size: clamp(1.5rem, 7vw, 2.05rem);
     margin: 1.1rem 0 0.8rem;
+    white-space: nowrap;
   }
 
   .hero-tagline {
