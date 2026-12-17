@@ -209,9 +209,123 @@
     }
   }
 
+  function setupHelpPopup() {
+    // Contact page already has the full form
+    if (document.body.getAttribute("data-page") === "contact") return;
+
+    const KEY = "brijHelpPopupDone";
+    const DELAY_MS = 22000; // ~22 seconds
+    const SCROLL_RATIO = 0.5; // or half the page scrolled
+    try {
+      if (sessionStorage.getItem(KEY)) return;
+    } catch (e) {}
+
+    const pop = document.createElement("div");
+    pop.className = "help-pop";
+    pop.hidden = true;
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-modal", "true");
+    pop.setAttribute("aria-labelledby", "helpPopTitle");
+    pop.innerHTML =
+      '<div class="help-pop-dialog">' +
+      '<button class="help-pop-close" type="button" aria-label="Close">&times;</button>' +
+      '<h2 class="help-pop-title" id="helpPopTitle">Need any help?</h2>' +
+      '<p class="help-pop-sub">Tell us what you are looking for</p>' +
+      '<form class="help-pop-form">' +
+      '<label class="help-pop-label" for="helpPopQuery">Share your query for personalised assistance.</label>' +
+      '<textarea id="helpPopQuery" name="query" rows="4" placeholder="Type your question or requirement here..." required></textarea>' +
+      '<button class="help-pop-submit" type="submit">' +
+      '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.01 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.68-1.7A12.96 12.96 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3zm0 23.7c-1.95 0-3.86-.53-5.53-1.52l-.4-.24-3.96 1.01 1.06-3.86-.26-.4A10.67 10.67 0 0 1 5.3 16c0-5.88 4.82-10.7 10.71-10.7 5.89 0 10.69 4.82 10.69 10.7 0 5.89-4.8 10.7-10.69 10.7zm5.87-8c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.52 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.9-.78 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>' +
+      "Send on WhatsApp</button>" +
+      "</form>" +
+      '<p class="help-pop-call">In a hurry? <a href="tel:+' +
+      WHATSAPP_NUMBER +
+      '">Call Now</a></p>' +
+      "</div>";
+    document.body.appendChild(pop);
+
+    const dialog = pop.querySelector(".help-pop-dialog");
+    const closeBtn = pop.querySelector(".help-pop-close");
+    const form = pop.querySelector("form");
+    const field = pop.querySelector("textarea");
+    let shown = false;
+    let timer = null;
+
+    function markDone() {
+      try {
+        sessionStorage.setItem(KEY, "1");
+      } catch (e) {}
+    }
+
+    function close() {
+      pop.hidden = true;
+      document.body.classList.remove("help-open");
+      document.removeEventListener("keydown", onKey);
+      markDone();
+    }
+
+    function onKey(e) {
+      if (e.key === "Escape") close();
+    }
+
+    function blocked() {
+      return (
+        document.body.classList.contains("update-open") ||
+        document.body.classList.contains("nav-open") ||
+        document.body.classList.contains("lightbox-open")
+      );
+    }
+
+    function show() {
+      if (shown) return;
+      if (blocked()) {
+        // someone is busy with another pop-up/menu: try again shortly
+        timer = setTimeout(show, 5000);
+        return;
+      }
+      shown = true;
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(timer);
+      pop.hidden = false;
+      document.body.classList.add("help-open");
+      document.addEventListener("keydown", onKey);
+      setTimeout(() => field.focus({ preventScroll: true }), 250);
+    }
+
+    function onScroll() {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY / max >= SCROLL_RATIO) show();
+    }
+
+    closeBtn.addEventListener("click", close);
+    pop.addEventListener("click", (e) => {
+      if (e.target === pop) close();
+    });
+    dialog.addEventListener("click", (e) => e.stopPropagation());
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = field.value.trim();
+      if (!q) {
+        field.focus();
+        return;
+      }
+      const text = "Hello, I need help.\nQuery: " + q;
+      const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener");
+      field.value = "";
+      close();
+    });
+
+    timer = setTimeout(show, DELAY_MS);
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     setupNav();
     setupForms();
     initAOS();
+    setupHelpPopup();
   });
 })();
