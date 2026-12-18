@@ -1079,19 +1079,21 @@ h4 {
 
 .treatment-intro {
   display: grid;
-  grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+  grid-template-columns: minmax(260px, 460px) minmax(0, 1fr);
   gap: 1.35rem 1.75rem;
   align-items: center;
   margin-bottom: 1.15rem;
 }
 
+/* Same frame on every service page (matches hernia) */
 .treatment-intro > img {
   width: 100%;
-  max-width: 360px;
-  height: 360px;
+  max-width: 460px;
+  height: auto;
+  aspect-ratio: 1280 / 720;
   object-fit: cover;
   object-position: center;
-  border-radius: 0;
+  border-radius: 0.6rem;
   border: 0;
   box-shadow: none;
   margin: 0;
@@ -1101,52 +1103,6 @@ h4 {
 .treatment-intro > img.img-gallbladder {
   /* crop empty white on left / bottom of source */
   object-position: 72% 28%;
-}
-
-/* Landscape photos: use the image's real shape (no white bars, no cropping) */
-.treatment-intro:has(> img.img-hernia),
-.treatment-intro:has(> img.img-appendix),
-.treatment-intro:has(> img.img-piles),
-.treatment-intro:has(> img.img-dvt),
-.treatment-intro:has(> img.img-wide) {
-  grid-template-columns: minmax(260px, 460px) minmax(0, 1fr);
-}
-
-.treatment-intro > img.img-hernia,
-.treatment-intro > img.img-appendix,
-.treatment-intro > img.img-piles,
-.treatment-intro > img.img-dvt,
-.treatment-intro > img.img-wide {
-  width: 100%;
-  max-width: 460px;
-  height: auto;
-  object-fit: cover;
-  object-position: center;
-  background: transparent;
-  border-radius: 0.6rem;
-}
-
-.treatment-intro > img.img-hernia { aspect-ratio: 1280 / 720; }
-.treatment-intro > img.img-appendix { aspect-ratio: 680 / 347; }
-.treatment-intro > img.img-piles { aspect-ratio: 1366 / 768; }
-.treatment-intro > img.img-dvt { aspect-ratio: 1500 / 791; }
-.treatment-intro > img.img-wide-circumcision { aspect-ratio: 741 / 486; }
-.treatment-intro > img.img-wide-gynaecomastia { aspect-ratio: 1100 / 733; }
-
-.treatment-intro > img.img-fissure {
-  object-position: center;
-}
-
-.treatment-intro > img.img-fistula {
-  object-position: center;
-}
-
-.treatment-intro > img.img-pilonidal {
-  object-position: center;
-}
-
-.treatment-intro > img.img-vv {
-  object-position: center;
 }
 
 .treatment-intro-copy h2 {
@@ -1255,24 +1211,6 @@ h4 {
   }
 
   .treatment-intro > img {
-    max-width: 300px;
-    height: 320px;
-  }
-
-  /* landscape photos: full width, natural shape */
-  .treatment-intro:has(> img.img-hernia),
-  .treatment-intro:has(> img.img-appendix),
-  .treatment-intro:has(> img.img-piles),
-  .treatment-intro:has(> img.img-dvt),
-  .treatment-intro:has(> img.img-wide) {
-    grid-template-columns: 1fr;
-  }
-
-  .treatment-intro > img.img-hernia,
-  .treatment-intro > img.img-appendix,
-  .treatment-intro > img.img-piles,
-  .treatment-intro > img.img-dvt,
-  .treatment-intro > img.img-wide {
     max-width: 100%;
     height: auto;
   }
@@ -2653,18 +2591,6 @@ body.lightbox-open {
   .centre-card .info {
     padding: 1.15rem 1.2rem 1.3rem;
   }
-}
-
-.treatment-intro > img.img-gs {
-  object-fit: contain;
-  object-position: center;
-  background: #fff;
-}
-
-.treatment-intro > img.img-diabetic {
-  object-fit: contain;
-  object-position: center;
-  background: #fff;
 }
 
 /* Help pop-up (appears after ~22s or half-page scroll) */
